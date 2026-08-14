@@ -32,7 +32,7 @@ Application web **standalone** untuk membuat, mengkustomisasi, melacak analitik,
 
 1. Buka terminal di folder project ini:
    ```bash
-   cd c:\fullsatack\linktree-mojo
+   cd misal\linktree-mojo
    ```
 
 2. Jalankan development server dengan Vite:
