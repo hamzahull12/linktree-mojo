@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mojo Garage - Official Bio Link</title>
+  <meta name="description" content="Mojo Garage - Terima Jual Beli Motor Bekas Bergaransi. Cek Katalog Unit & Chat Admin.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 60%, #020617 100%);
+      --card-bg: rgba(30, 41, 59, 0.75);
+      --card-border: rgba(255, 255, 255, 0.15);
+      --card-hover-bg: rgba(51, 65, 85, 0.9);
+      --accent-color: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      line-height: 1.5;
+    }
+
+    .bio-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Logo Avatar */
+    .avatar-frame {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #38bdf8);
+      box-shadow: 0 0 30px var(--accent-glow);
+      margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+    .avatar-frame:hover {
+      transform: scale(1.05);
+    }
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+    }
+
+    /* Profile Header */
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .verified-icon {
+      color: #38bdf8;
+      font-size: 18px;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    .brand-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 340px;
+      margin-bottom: 24px;
+    }
+
+    /* Social Icons Row */
+    .social-bar {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .social-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .social-icon-btn:hover {
+      transform: translateY(-4px) scale(1.1);
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    /* Links Stack */
+    .links-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .link-card {
+      position: relative;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover-bg);
+      border-color: var(--accent-color);
+      box-shadow: 0 12px 30px var(--accent-glow);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .link-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .link-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--accent-color);
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Pulse Glow Animation for Featured Button */
+    .featured-pulse {
+      animation: pulseGlow 2.5s infinite;
+      border-color: var(--accent-color);
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    /* Footer */
+    footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: auto;
+    }
+    footer strong { color: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <div class="bio-container">
+    
+    <!-- Logo Avatar -->
+    <div class="avatar-frame">
+      <img src="data:image/jpeg;base64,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" alt="Logo Mojo Garage">
+    </div>
+
+    <!-- Title & Subtitle -->
+    <h1 class="brand-title">
+      MOJO GARAGE
+      <span class="verified-icon" title="Terverifikasi"><i class="fa-solid fa-circle-check"></i></span>
+    </h1>
+    <div class="brand-subtitle">TERIMA JUAL BELI MOTOR</div>
+    <p class="brand-desc">Katalog Sepeda Motor Bekas Bergaransi & Unit Impian. Hubungi kami untuk konsultasi & test ride!</p>
+
+    <!-- Social Media Quick Buttons -->
+    <div class="social-bar">
+      <a href="https://instagram.com/mojogarage29" class="social-icon-btn" title="Instagram @mojogarage29">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://tiktok.com/@mojogarage" class="social-icon-btn" title="TikTok @mojogarage">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://wa.me/6285161892004?text=Halo%20Mojo%20Garage,%20saya%20mau%20tanya%20unit%20motor" class="social-icon-btn" title="WhatsApp 085161892004">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      <a href="https://mojogarage.vercel.app" class="social-icon-btn" title="Website Resmi">
+        <i class="fa-solid fa-globe"></i>
+      </a>
+    </div>
+
+    <!-- Link Cards Stack -->
+    <div class="links-stack">
+      
+      <!-- 1. Website Resmi -->
+      <a href="https://mojogarage.vercel.app" class="link-card featured-pulse">
+        <div class="link-left">
+          <div class="link-icon-box"><i class="fa-solid fa-globe"></i></div>
+          <span>🌐 Website Resmi Mojo Garage</span>
+        </div>
+        <span class="link-badge">OFFICIAL WEB</span>
+      </a>
+
+      <!-- 2. WhatsApp Admin -->
+      <a href="https://wa.me/6285161892004?text=Halo%20Mojo%20Garage,%20saya%20mau%20tanya%20unit%20motor" class="link-card">
+        <div class="link-left">
+          <div class="link-icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+          <span>💬 WhatsApp Admin</span>
+        </div>
+        <span class="link-badge">FAST RESPONSE</span>
+      </a>
+
+      <!-- 3. Instagram -->
+      <a href="https://instagram.com/mojogarage29" class="link-card">
+        <div class="link-left">
+          <div class="link-icon-box"><i class="fa-brands fa-instagram"></i></div>
+          <span>📸 Instagram @mojogarage29</span>
+        </div>
+        <span class="link-badge">PROMO & UPDATES</span>
+      </a>
+
+      <!-- 4. TikTok -->
+      <a href="https://tiktok.com/@mojogarage" class="link-card">
+        <div class="link-left">
+          <div class="link-icon-box"><i class="fa-brands fa-tiktok"></i></div>
+          <span>🎵 TikTok @mojogarage</span>
+        </div>
+        <span class="link-badge">CONTENT UNIT</span>
+      </a>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 <strong>Mojo Garage</strong> — Terima Jual Beli Motor</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
