@@ -953,6 +953,7 @@ input:checked + .slider:before {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   backdrop-filter: blur(12px);
   box-shadow: var(--bio-card-shadow);
   transition: var(--transition-bounce);
@@ -971,7 +972,15 @@ input:checked + .slider:before {
   align-items: center;
   gap: 12px;
   flex: 1;
+  min-width: 0;
   text-align: left;
+}
+
+.bio-link-content span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .bio-link-icon {
@@ -979,17 +988,24 @@ input:checked + .slider:before {
   color: var(--bio-accent-color);
   width: 24px;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .bio-link-badge {
   font-size: 10px;
   font-weight: 800;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 99px;
   background: var(--bio-accent-color);
   color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 /* Special Button Animations */
@@ -1237,5 +1253,25 @@ input:checked + .slider:before {
 
   .device-mockup {
     height: 650px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bio-wrapper, .bio-container {
+    max-width: 100%;
+    padding: 0 4px;
+  }
+  .bio-link-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+    min-height: 48px;
+  }
+  .bio-link-badge {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+  .bio-link-icon {
+    font-size: 16px;
+    width: 20px;
   }
 }

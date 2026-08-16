@@ -651,20 +651,31 @@ window.exportStandaloneHtml = function() {
 
     .links-stack { width: 100%; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
     .link-btn {
-      position: relative; width: 100%; min-height: 54px; padding: 12px 22px;
+      position: relative; width: 100%; min-height: 52px; padding: 12px 18px;
       background: var(--bio-card-bg); border: 1px solid var(--bio-card-border);
       border-radius: var(--bio-btn-radius); color: var(--bio-card-text);
-      text-decoration: none; font-size: 15px; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; font-size: 14px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
     }
     .link-btn:hover {
       transform: translateY(-2px); background: var(--bio-card-hover-bg);
       border-color: var(--bio-accent-color);
     }
-    .link-content { display: flex; align-items: center; gap: 12px; }
-    .link-icon { font-size: 18px; color: var(--bio-accent-color); width: 24px; text-align: center; }
-    .link-badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: var(--bio-accent-color); color: #000; }
+    .link-content { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-align: left; }
+    .link-content span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .link-icon { font-size: 18px; color: var(--bio-accent-color); width: 24px; text-align: center; flex-shrink: 0; }
+    .link-badge { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: var(--bio-accent-color); color: #000; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+
+    @media (max-width: 480px) {
+      .bio-wrapper { padding: 0 4px; }
+      .link-btn { padding: 10px 14px; font-size: 13px; min-height: 48px; }
+      .link-badge { font-size: 9px; padding: 3px 8px; }
+      .link-icon { font-size: 16px; width: 20px; }
+      .bio-name { font-size: 20px; }
+      .avatar-wrapper { width: 84px; height: 84px; }
+    }
 
     footer { margin-top: auto; font-size: 12px; opacity: 0.6; text-align: center; }
 

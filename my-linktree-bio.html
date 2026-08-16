@@ -146,18 +146,19 @@
     .link-card {
       position: relative;
       width: 100%;
-      min-height: 56px;
-      padding: 14px 20px;
+      min-height: 54px;
+      padding: 12px 18px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 99px;
       color: #ffffff;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       backdrop-filter: blur(12px);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -174,7 +175,16 @@
     .link-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .link-icon-box {
@@ -187,6 +197,7 @@
       align-items: center;
       justify-content: center;
       font-size: 16px;
+      flex-shrink: 0;
     }
 
     .link-badge {
@@ -198,6 +209,43 @@
       color: #0f172a;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 12px;
+      }
+      .bio-container {
+        max-width: 100%;
+      }
+      .link-card {
+        padding: 10px 14px;
+        font-size: 13px;
+        min-height: 48px;
+      }
+      .link-badge {
+        font-size: 9px;
+        padding: 3px 8px;
+      }
+      .link-icon-box {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+      }
+      .avatar-frame {
+        width: 100px;
+        height: 100px;
+      }
+      .brand-title {
+        font-size: 20px;
+      }
     }
 
     /* Pulse Glow Animation for Featured Button */
@@ -240,16 +288,16 @@
 
     <!-- Social Media Quick Buttons -->
     <div class="social-bar">
-      <a href="https://instagram.com/mojogarage29" class="social-icon-btn" title="Instagram @mojogarage29">
+      <a href="https://instagram.com/mojogarage29" target="_blank" class="social-icon-btn" title="Instagram @mojogarage29">
         <i class="fa-brands fa-instagram"></i>
       </a>
-      <a href="https://tiktok.com/@mojogarage" class="social-icon-btn" title="TikTok @mojogarage">
+      <a href="https://tiktok.com/@mojogarage" target="_blank" class="social-icon-btn" title="TikTok @mojogarage">
         <i class="fa-brands fa-tiktok"></i>
       </a>
-      <a href="https://wa.me/6285161892004?text=Halo%20Mojo%20Garage,%20saya%20mau%20tanya%20unit%20motor" class="social-icon-btn" title="WhatsApp 085161892004">
+      <a href="https://wa.me/6285161892004?text=Halo%20Mojo%20Garage,%20saya%20mau%20tanya%20unit%20motor" target="_blank" class="social-icon-btn" title="WhatsApp 085161892004">
         <i class="fa-brands fa-whatsapp"></i>
       </a>
-      <a href="https://mojogarage.vercel.app" class="social-icon-btn" title="Website Resmi">
+      <a href="https://mojogarage.vercel.app" target="_blank" class="social-icon-btn" title="Website Resmi">
         <i class="fa-solid fa-globe"></i>
       </a>
     </div>
@@ -258,7 +306,7 @@
     <div class="links-stack">
       
       <!-- 1. Website Resmi -->
-      <a href="https://mojogarage.vercel.app" class="link-card featured-pulse">
+      <a href="https://mojogarage.vercel.app" target="_blank" class="link-card featured-pulse">
         <div class="link-left">
           <div class="link-icon-box"><i class="fa-solid fa-globe"></i></div>
           <span>🌐 Website Resmi Mojo Garage</span>
@@ -267,16 +315,16 @@
       </a>
 
       <!-- 2. WhatsApp Admin -->
-      <a href="https://wa.me/6285161892004?text=Halo%20Mojo%20Garage,%20saya%20mau%20tanya%20unit%20motor" class="link-card">
+      <a href="https://wa.me/6285161892004?text=Halo%20Mojo%20Garage,%20saya%20mau%20tanya%20unit%20motor" target="_blank" class="link-card">
         <div class="link-left">
           <div class="link-icon-box"><i class="fa-brands fa-whatsapp"></i></div>
-          <span>💬 WhatsApp Admin</span>
+          <span>💬 WhatsApp Admin (085161892004)</span>
         </div>
         <span class="link-badge">FAST RESPONSE</span>
       </a>
 
       <!-- 3. Instagram -->
-      <a href="https://instagram.com/mojogarage29" class="link-card">
+      <a href="https://instagram.com/mojogarage29" target="_blank" class="link-card">
         <div class="link-left">
           <div class="link-icon-box"><i class="fa-brands fa-instagram"></i></div>
           <span>📸 Instagram @mojogarage29</span>
@@ -285,12 +333,12 @@
       </a>
 
       <!-- 4. TikTok -->
-      <a href="https://tiktok.com/@mojogarage" class="link-card">
+      <a href="https://tiktok.com/@mojogarage" target="_blank" class="link-card">
         <div class="link-left">
           <div class="link-icon-box"><i class="fa-brands fa-tiktok"></i></div>
           <span>🎵 TikTok @mojogarage</span>
         </div>
-        <span class="link-badge">CONTENT UNIT</span>
+        <span class="link-badge">VIDEO UNIT</span>
       </a>
 
     </div>
