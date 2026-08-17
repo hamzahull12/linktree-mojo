@@ -356,6 +356,70 @@ const htmlContent = `<!DOCTYPE html>
 
   </div>
 
+  <!-- Smart TikTok / In-App Browser Deep Link Handler -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+      var isTikTok = /TikTok|ByteLocale|musical_ly/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+
+      document.addEventListener("click", function(e) {
+        var a = e.target.closest("a");
+        if (!a || !a.href) return;
+
+        var href = a.href;
+
+        // 1. WhatsApp Deep Link
+        if (href.indexOf("wa.me/") !== -1 || href.indexOf("api.whatsapp.com/") !== -1) {
+          var phoneMatch = href.match(/(?:wa\.me\/|phone=)(\d+)/);
+          var textMatch = href.match(/text=([^&]+)/);
+          if (phoneMatch) {
+            var phone = phoneMatch[1];
+            var text = textMatch ? textMatch[1] : "";
+            e.preventDefault();
+            window.location.href = "whatsapp://send?phone=" + phone + (text ? "&text=" + text : "");
+            return;
+          }
+        }
+
+        // 2. Instagram Deep Link
+        if (href.indexOf("instagram.com/") !== -1) {
+          var igMatch = href.match(/instagram\.com\/([a-zA-Z0-9_\.]+)/);
+          if (igMatch && igMatch[1]) {
+            var username = igMatch[1];
+            if (isTikTok) {
+              e.preventDefault();
+              if (isAndroid) {
+                window.location.href = "intent://instagram.com/_u/" + username + "#Intent;package=com.instagram.android;scheme=https;end;";
+              } else {
+                window.location.href = "instagram://user?username=" + username;
+              }
+              return;
+            }
+          }
+        }
+
+        // 3. TikTok Deep Link
+        if (href.indexOf("tiktok.com/") !== -1) {
+          var ttMatch = href.match(/tiktok\.com\/@([a-zA-Z0-9_\.]+)/);
+          if (ttMatch && ttMatch[1] && isTikTok && isAndroid) {
+            e.preventDefault();
+            window.location.href = "intent://tiktok.com/@" + ttMatch[1] + "#Intent;package=com.zhiliaoapp.musically;scheme=https;end;";
+            return;
+          }
+        }
+
+        // 4. External Web Link
+        if (isTikTok && isAndroid && href.indexOf("http") === 0) {
+          var cleanUrl = href.replace(/^https?:\/\//, "");
+          e.preventDefault();
+          window.location.href = "intent://" + cleanUrl + "#Intent;scheme=https;action=android.intent.action.VIEW;end;";
+          return;
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>
 `;

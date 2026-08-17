@@ -440,7 +440,7 @@ function renderBioScreen() {
   const activeSocials = SOCIAL_PLATFORMS.filter(p => appState.socials[p.id]);
 
   socialsContainer.innerHTML = activeSocials.map(p => `
-    <a href="${escapeHtml(appState.socials[p.id])}" target="_blank" class="bio-social-link" title="${p.name}">
+    <a href="${escapeHtml(appState.socials[p.id])}" target="_blank" rel="noopener noreferrer" class="bio-social-link" title="${p.name}">
       <i class="${p.icon}"></i>
     </a>
   `).join('');
@@ -463,6 +463,7 @@ function renderBioScreen() {
     return `
       <a href="${escapeHtml(link.url)}" 
          target="_blank" 
+         rel="noopener noreferrer"
          class="bio-link-btn ${animClass}" 
          onclick="trackLinkClick('${link.id}')">
         <div class="bio-link-content">
@@ -736,6 +737,52 @@ window.exportStandaloneHtml = function() {
       <p>Dibuat dengan Linktree Mojo Standalone</p>
     </footer>
   </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+      var isTikTok = /TikTok|ByteLocale|musical_ly/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+
+      document.addEventListener("click", function(e) {
+        var a = e.target.closest("a");
+        if (!a || !a.href) return;
+        var href = a.href;
+
+        if (href.indexOf("wa.me/") !== -1 || href.indexOf("api.whatsapp.com/") !== -1) {
+          var phoneMatch = href.match(/(?:wa\.me\/|phone=)(\d+)/);
+          var textMatch = href.match(/text=([^&]+)/);
+          if (phoneMatch) {
+            var phone = phoneMatch[1];
+            var text = textMatch ? textMatch[1] : "";
+            e.preventDefault();
+            window.location.href = "whatsapp://send?phone=" + phone + (text ? "&text=" + text : "");
+            return;
+          }
+        }
+
+        if (href.indexOf("instagram.com/") !== -1 && isTikTok) {
+          var igMatch = href.match(/instagram\.com\/([a-zA-Z0-9_\.]+)/);
+          if (igMatch && igMatch[1]) {
+            e.preventDefault();
+            if (isAndroid) {
+              window.location.href = "intent://instagram.com/_u/" + igMatch[1] + "#Intent;package=com.instagram.android;scheme=https;end;";
+            } else {
+              window.location.href = "instagram://user?username=" + igMatch[1];
+            }
+            return;
+          }
+        }
+
+        if (isTikTok && isAndroid && href.indexOf("http") === 0) {
+          var cleanUrl = href.replace(/^https?:\/\//, "");
+          e.preventDefault();
+          window.location.href = "intent://" + cleanUrl + "#Intent;scheme=https;action=android.intent.action.VIEW;end;";
+          return;
+        }
+      });
+    });
+  </script>
 </body>
 </html>`;
 
